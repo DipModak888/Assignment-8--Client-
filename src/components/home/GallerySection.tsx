@@ -8,7 +8,7 @@ const photos = [
   { src: "https://thumbs.dreamstime.com/b/person-holds-stack-warm-winter-clothes-jacket-hat-scarf-sweater-donations-drive-volunteering-help-to-homeless-clothing-367122584.jpg", caption: "Winter clothes drive, Mirpur" },
   { src: "https://directtextilestore.com/blog/_media/34248797/files/blankets-for-homeless-1024x683-jsknt-fofhf-15i8v.jpg", caption: "Blankets for night shelters" },
   { src: "https://isustainrecycling.com/wp-content/uploads/2022/06/KTTRB-0001.jpeg", caption: "Lakeside cleanup crew" },
-  { src: "/gallery/4.jpg", caption: "Saplings going into the ground" },
+  { src: "https://thumbs.dreamstime.com/b/volunteer-group-wears-gloves-holds-forest-saplings-to-plant-ground-save-world-trees-reduce-global-warming-481438398.jpg", caption: "Saplings going into the ground" },
   { src: "/gallery/5.jpg", caption: "Free health camp" },
   { src: "/gallery/6.jpg", caption: "Evening school for street kids" },
 ];

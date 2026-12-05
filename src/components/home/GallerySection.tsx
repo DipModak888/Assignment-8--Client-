@@ -6,7 +6,7 @@ import { ImageOff } from "lucide-react";
 // Add six photos to /public/gallery (1.jpg to 6.jpg) from your own events.
 const photos = [
   { src: "https://thumbs.dreamstime.com/b/person-holds-stack-warm-winter-clothes-jacket-hat-scarf-sweater-donations-drive-volunteering-help-to-homeless-clothing-367122584.jpg", caption: "Winter clothes drive, Mirpur" },
-  { src: "/gallery/2.jpg", caption: "Blankets for night shelters" },
+  { src: "https://directtextilestore.com/blog/_media/34248797/files/blankets-for-homeless-1024x683-jsknt-fofhf-15i8v.jpg", caption: "Blankets for night shelters" },
   { src: "/gallery/3.jpg", caption: "Lakeside cleanup crew" },
   { src: "/gallery/4.jpg", caption: "Saplings going into the ground" },
   { src: "/gallery/5.jpg", caption: "Free health camp" },

@@ -1,21 +1,46 @@
-# Sohay
+# সহায় (Sohay)
 
-Community-driven platform to create, join and track social service events in your neighbourhood.
+> A modern, responsive web application built to deliver a seamless, intuitive, and dependable user experience across devices.
 
-**Live site:** https://your-sohay-client.vercel.app
+---
 
-## Features
+## 📌 Overview
 
-- Host events (title, type, location, photo, future date) and see them go live instantly
-- Browse upcoming events with search and type filters; past events are hidden automatically
-- Join or leave any event, with joined events listed by date
-- Edit or delete only the events you created, protected by JWT on the API
-- Email/password and GitHub sign-in, light and dark themes, loading skeletons and a profile page
+**সহায় (Sohay)** is crafted with a clean UI architecture, responsive layout design, and smooth user flows. It focuses on clarity, speed, and practical functionality so users can navigate effortlessly and complete tasks without friction.
 
-## Setup
+---
 
-```bash
-npm install better-auth mongodb next-themes react-hot-toast lucide-react clsx tailwind-merge
-cp .env.example .env.local
-npm run dev
-```
+## ✨ Key Features
+
+- **Clean & Intuitive UI:** Thoughtfully structured components and clear visual hierarchy for effortless navigation.
+- **Fully Responsive Layout:** Optimized for desktop, tablet, and mobile screens with adaptive spacing and layouts.
+- **Core Workflows & Functionality:** *[Add specific features from your requirements document here]*
+- **Reliable State & Data Flow:** Predictable state handling and smooth backend/API integration for consistent performance.
+- **Accessible & Modern Experience:** Clear feedback states, smooth transitions, and maintainable code structure.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | HTML5, CSS3, Tailwind CSS, JavaScript / TypeScript, React / Next.js *(update as used)* |
+| **Backend & Database** | *[e.g., Next.js Route Handlers / Node.js / MongoDB Atlas]* |
+| **Tooling & Deployment** | Git, GitHub, VS Code, Vercel / Netlify *(update as used)* |
+
+---
+
+## 📂 Project Structure
+
+```text
+sohay/
+├── public/                 # Static assets, icons, and images
+├── src/
+│   ├── components/         # Reusable UI components
+│   ├── pages/ or app/      # Routes, layouts, and views
+│   ├── hooks/ or lib/      # Custom hooks, helpers, and services
+│   └── styles/             # Global styles and theme setup
+├── .env.example            # Sample environment variables
+├── .gitignore              # Ignored files and secrets
+├── package.json            # Project scripts and dependencies
+└── README.md               # Project documentation

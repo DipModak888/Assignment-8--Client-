@@ -1,0 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import { ImageOff } from "lucide-react";
+
+// Add six photos to /public/gallery (1.jpg to 6.jpg) from your own events.
+const photos = [
+  { src: "https://thumbs.dreamstime.com/b/person-holds-stack-warm-winter-clothes-jacket-hat-scarf-sweater-donations-drive-volunteering-help-to-homeless-clothing-367122584.jpg", caption: "Winter clothes drive, Mirpur" },
+  { src: "/gallery/2.jpg", caption: "Blankets for night shelters" },
+  { src: "/gallery/3.jpg", caption: "Lakeside cleanup crew" },
+  { src: "/gallery/4.jpg", caption: "Saplings going into the ground" },
+  { src: "/gallery/5.jpg", caption: "Free health camp" },
+  { src: "/gallery/6.jpg", caption: "Evening school for street kids" },
+];
+
+function Tile({ src, caption }: { src: string; caption: string }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <figure className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+      {broken ? (
+        <div className="grid size-full place-items-center text-muted-foreground"><ImageOff className="size-6" /></div>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={caption} loading="lazy" onError={() => setBroken(true)} className="size-full object-cover transition duration-500 group-hover:scale-105" />
+      )}
+      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-sm font-medium text-white">{caption}</figcaption>
+    </figure>
+  );
+}
+
+export default function GallerySection() {
+  return (
+    <section className="section-pad">
+      <div className="container-page">
+        <h2 className="section-title">Moments from the field</h2>
+        <p className="section-sub">A look at what volunteers have done together.</p>
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {photos.map((p) => <Tile key={p.src} {...p} />)}
+        </div>
+      </div>
+    </section>
+  );
+}

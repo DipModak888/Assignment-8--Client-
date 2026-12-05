@@ -10,7 +10,7 @@ const photos = [
   { src: "https://isustainrecycling.com/wp-content/uploads/2022/06/KTTRB-0001.jpeg", caption: "Lakeside cleanup crew" },
   { src: "https://thumbs.dreamstime.com/b/volunteer-group-wears-gloves-holds-forest-saplings-to-plant-ground-save-world-trees-reduce-global-warming-481438398.jpg", caption: "Saplings going into the ground" },
   { src: "https://bsmedia.business-standard.com/_media/bs/img/article/2026-07/10/full/1783623661-4952.jpg?im=FitAndFill=(382,233)", caption: "Free health camp" },
-  { src: "/gallery/6.jpg", caption: "Evening school for street kids" },
+  { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVT3e9Qo5XFMP8OJ3B2FnaANsf1UR3ucoLcjomWgJSUCfKF5e8Tv2PZG8&s=10", caption: "Evening school for street kids" },
 ];
 
 function Tile({ src, caption }: { src: string; caption: string }) {

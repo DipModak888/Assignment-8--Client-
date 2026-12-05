@@ -1,6 +1,19 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { LogoMark } from "./Logo";
+
+const emptySubscribe = () => () => { };
+
+function useCurrentYear() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => new Date().getFullYear(),
+    () => 2026
+  );
+}
 
 function XIcon({ className = "size-4" }: { className?: string }) {
   return (
@@ -57,6 +70,8 @@ const socials = [
 ];
 
 export default function Footer() {
+  const year = useCurrentYear();
+
   return (
     <footer className="mt-auto bg-[#0b3d39] text-[#e6f1ef]">
       <div className="h-1.5 bg-accent" />
@@ -116,7 +131,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-[#b7d3cf] sm:flex-row">
-          <p>©️ {new Date().getFullYear()} Sohay. Built for communities across Bangladesh.</p>
+          <p>©️ {year} Sohay. Built for communities across Bangladesh.</p>
           <p className="flex items-center gap-4">
             <span>Privacy</span>
             <span>Terms</span>

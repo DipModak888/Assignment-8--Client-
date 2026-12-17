@@ -131,7 +131,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-[#b7d3cf] sm:flex-row">
-          <p>©️ {year} Sohay..</p>
+          <p>©️ {year} Sohay. Built for communities across Bangladesh.</p>
           <p className="flex items-center gap-4">
             <span>Privacy</span>
             <span>Terms</span>

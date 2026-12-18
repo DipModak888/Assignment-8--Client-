@@ -1,9 +1,34 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import type { EventItem } from "@/types/event";
 import { formatDate } from "@/lib/utils";
+import { useSession } from "@/lib/auth-client";
 
 export default function EventCard({ event }: { event: EventItem }) {
+  const router = useRouter();
+  const { data: session, isPending } = useSession();
+
+  const targetUrl = `/upcoming-events/${event._id}`;
+  const signInUrl = `/signin?redirect=${encodeURIComponent(targetUrl)}`;
+
+  function handleViewEvent(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (isPending) {
+      e.preventDefault();
+      toast("Checking your session...");
+      return;
+    }
+
+    if (!session?.user) {
+      e.preventDefault();
+      toast("Login first to view event details.");
+      router.push(signInUrl);
+    }
+  }
+
   return (
     <article className="card flex h-full w-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
@@ -42,8 +67,10 @@ export default function EventCard({ event }: { event: EventItem }) {
         </ul>
 
         <Link
-          href={`/upcoming-events/${event._id}`}
-          className="btn btn-primary mt-5 inline-flex h-10 w-full items-center justify-center py-2 text-sm font-medium hover:"
+          href={targetUrl}
+          onClick={handleViewEvent}
+          aria-disabled={isPending}
+          className="btn btn-primary mt-5 inline-flex h-10 w-full items-center justify-center py-2 text-sm font-medium"
         >
           View Event
         </Link>

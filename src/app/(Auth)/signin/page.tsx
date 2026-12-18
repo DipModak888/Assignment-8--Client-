@@ -31,6 +31,12 @@ function GoogleIcon({ className }: { className?: string }) {
   );
 }
 
+function getSafeRedirectTarget(): string {
+  if (typeof window === "undefined") return "/";
+  const raw = new URLSearchParams(window.location.search).get("redirect") || "/";
+  return raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
+}
+
 export default function SignInPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -39,7 +45,7 @@ export default function SignInPage() {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [loading, setLoading] = useState(false);
 
-  const redirectTo = () => new URLSearchParams(window.location.search).get("redirect") || "/";
+  const redirectTo = getSafeRedirectTarget;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -66,7 +72,7 @@ export default function SignInPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold">Log in to Sohay</h1>
-      <p className="mt-2 text-muted-foreground">Pick up where you left off.</p>
+      <p className="mt-2 text-muted-foreground">Login first to view event details and pick up where you left off.</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
         <div>

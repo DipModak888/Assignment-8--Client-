@@ -5,11 +5,11 @@ import { getSessionCookie } from "better-auth/cookies";
 // user is never bounced to /signin when reloading a private route.
 export function proxy(req: NextRequest) {
   const hasSession = Boolean(getSessionCookie(req));
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
 
-  if (!hasSession && pathname.startsWith("/dashboard")) {
+  if (!hasSession && (pathname.startsWith("/dashboard") || pathname.startsWith("/upcoming-events/"))) {
     const url = new URL("/signin", req.url);
-    url.searchParams.set("redirect", pathname);
+    url.searchParams.set("redirect", `${pathname}${search}`);
     return NextResponse.redirect(url);
   }
   if (hasSession && (pathname === "/signin" || pathname === "/signup")) {
@@ -18,4 +18,6 @@ export function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/dashboard/:path*", "/signin", "/signup"] };
+export const config = {
+  matcher: ["/dashboard/:path*", "/upcoming-events/:path+", "/signin", "/signup"],
+};

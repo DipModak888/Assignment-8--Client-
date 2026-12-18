@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, CalendarDays, MapPin, UserRound, Users } from "lucide-react";
 import JoinEventButton from "@/components/shared/JoinEventButton";
+import { auth } from "@/lib/auth";
 import { API_URL, formatDate } from "@/lib/utils";
 import type { EventItem } from "@/types/event";
 
@@ -21,6 +23,12 @@ async function getEvent(id: string): Promise<EventItem | null> {
 
 async function EventContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session?.user) {
+    redirect(`/signin?redirect=${encodeURIComponent(`/upcoming-events/${id}`)}`);
+  }
+
   const event = await getEvent(id);
   if (!event) notFound();
 

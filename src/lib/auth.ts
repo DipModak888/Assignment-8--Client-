@@ -3,25 +3,37 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
-// Reuse one connection across hot reloads in development.
-
-
 const uri = process.env.MONGODB_URI;
 
 if (!uri) {
-  throw new Error("Missing MONGO_URI environment variable");
+  throw new Error("Missing MONGODB_URI environment variable");
 }
 
-const client = new MongoClient(uri, {
-  maxPoolSize: 10,
-});
+const globalForMongo = globalThis as typeof globalThis & {
+  __sohayMongoClientPromise?: Promise<MongoClient>;
+};
 
-const clientPromise = client.connect();
+const clientPromise =
+  globalForMongo.__sohayMongoClientPromise ??
+  new MongoClient(uri, { maxPoolSize: 10 }).connect();
 
-const db = (await clientPromise).db(process.env.MONGODB_DB);
+if (process.env.NODE_ENV !== "production") {
+  globalForMongo.__sohayMongoClientPromise = clientPromise;
+}
+
+const client = await clientPromise;
+const db = client.db(process.env.MONGODB_DB);
+
+const trustedOrigins = [
+  "http://localhost:3000",
+  process.env.BETTER_AUTH_URL,
+  process.env.NEXT_PUBLIC_APP_URL,
+].filter((origin): origin is string => Boolean(origin));
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  secret: process.env.BETTER_AUTH_SECRET,
+  trustedOrigins,
   database: mongodbAdapter(db, { client }),
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
   account: {
@@ -36,6 +48,5 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     },
   },
-  // Issues the JWT that the Express server verifies through /api/auth/jwks
   plugins: [jwt()],
 });

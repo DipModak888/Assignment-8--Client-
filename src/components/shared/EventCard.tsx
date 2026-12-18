@@ -43,7 +43,7 @@ export default function EventCard({ event }: { event: EventItem }) {
 
         <Link
           href={`/upcoming-events/${event._id}`}
-          className="btn btn-primary mt-5 inline-flex h-10 w-full items-center justify-center py-2 text-sm font-medium"
+          className="btn btn-primary mt-5 inline-flex h-10 w-full items-center justify-center py-2 text-sm font-medium hover:"
         >
           View Event
         </Link>
